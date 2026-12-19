@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI:
+         - Bu dosya uygulamanın görünüm temasını merkezi olarak tanımlar.
+           Yeni bir Activity/Fragment açarken her zaman
+           parent="@style/AppTheme" (veya bir alt tema) kullanılmalıdır.
+         - Bileşen stilleri (Button, TextView, Card vb.) burada tanımlanıp
+           layout'larda style="@style/…" ile uygulanmalıdır; doğrudan
+           layout içinde renk/ boyut hard-coding yapılmamalıdır.
+         - Koyu tema (dark mode) desteği eklenirse values-night/styles.xml
+           adıyla ayrı dosya açılmalı ve buradaki stillerin dark versiyonları
+           override edilmelidir.
+         ============================================================ -->
+
+    <!-- UYARI: AppTheme'de android:windowBackground'i @color/color_background
+         ile eşitlemeyi unutmayın. Aksi takdirdeActivity geçişlerinde
+         siyah/beyaz arka plan flaşlanması (white flash) gözlemlenebilir. -->
+
+    <!-- Ana uygulama teması (light theme) -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Birincil renkler -->
+        <item name="colorPrimary">@color/color_primary</item>
+        <item name="colorPrimaryDark">@color/color_primary_dark</item>
+        <item name="colorSecondary">@color/color_secondary</item>
+
+        <!-- Arka plan ve yüzey -->
+        <item name="android:windowBackground">@color/color_background</item>
+        <item name="colorSurface">@color/color_surface</item>
+
+        <!-- Metin renkleri -->
+        <item name="android:textColorPrimary">@color/color_text_primary</item>
+        <item name="android:textColorSecondary">@color/color_text_secondary</item>
+
+        <!-- İkincil bileşen stilleri (aşağıdaki stiller buradan devralınır) -->
+        <item name="buttonStyle">@style/Widget.App.Button.Primary</item>
+        <item name="textViewStyle">@style/Widget.App.TextView.Body</item>
+    </style>
+
+    <!-- Splash / başlangıç ekranı teması -->
+    <style name="AppTheme.Splash" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+
+    <!-- ============================================================
+         BILEŞEN STİLLERİ
+         ============================================================ -->
+
+    <!-- Temel buton stili (birincil/eylem butonu) -->
+    <style name="Widget.App.Button.Primary" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:backgroundTint">@color/color_primary</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:paddingHorizontal">@dimen/button_padding_horizontal</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/corner_medium</item>
+        <item name="rippleColor">@color/color_primary_dark</item>
+    </style>
+
+    <!-- İkincil buton stili (siyah kontur, birincil metin rengi) -->
+    <style name="Widget.App.Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/color_primary</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/color_primary</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:paddingHorizontal">@dimen/button_padding_horizontal</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/corner_medium</item>
+    </style>
+
+    <!-- Metin butonu stili (düz metin, sadece tıklanabilir) -->
+    <style name="Widget.App.Button.Text" parent="Widget.MaterialComponents.TextButton">
+        <item name="android:textColor">@color/color_primary</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+    </style>
+
+    <!-- Ana gövde metni stili -->
+    <style name="Widget.App.TextView.Body" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:lineHeight">@dimen/text_size_body_large</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Başlık metni stili -->
+    <style name="Widget.App.TextView.Title" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:textSize">@dimen/text_size_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:lineHeight">@dimen/text_size_headline</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- İkincil / açıklama metni stili -->
+    <style name="Widget.App.TextView.Secondary" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textColor">@color/color_text_secondary</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Küçük açıklama / alt metin stili -->
+    <style name="Widget.App.TextView.Caption" parent="Widget.MaterialComponents.TextView">
+        <item name="android:textColor">@color/color_text_disabled</item>
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Kart (card) stili -->
+    <style name="Widget.App.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/corner_medium</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/color_surface</item>
+        <item name="contentPadding">@dimen/padding_card</item>
+    </style>
+
+    <!-- Dar (compact) kart stili -->
+    <style name="Widget.App.Card.Compact" parent="Widget.App.Card">
+        <item name="cardElevation">1dp</item>
+        <item name="contentPadding">@dimen/padding_card_compact</item>
+    </style>
+
+    <!-- ============================================================
+         UYARILAR (AI İÇİN HATALI KOD ÖREMLERİ)
+         ============================================================ -->
+
+    <!-- UYARI: DayNight.NoActionBar temasını kullandığınızda Activity'nin
+         manifest'te android:theme="@style/AppTheme" şeklinde tanımlanması
+         zorunludur. Tema manifest'te tanımlanmazsa stil efektleri
+         görünmez ve varsayılan Material tema devreye girer. -->
+
+    <!-- UYARI: textViewStyle gibi global stil overrides'ları AppTheme'de
+         tanımlamak, tüm TextView'ları etkiler. Bazı özel durumlarda
+         (örn. Toolbar başlığı) istenmeyen yazı boyutu değişikliği
+         yapılabilir; bu durumda o View'e özel style="" ataması yapın. -->
+
+    <!-- UYARI: cornerRadius ve cardCornerRadius değerleri 0'dan büyük
+         olduğunda Android 5.0 (API 21) altındaki cihazlarda kenar
+         yuvarlatılması doğru görünmeyebilir. Minimum desteklenen API
+         seviyesi 21 ise bu stiller sorunsuz çalışır. -->
+
+</resources>

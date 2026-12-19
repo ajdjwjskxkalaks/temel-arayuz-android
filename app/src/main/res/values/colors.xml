@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI:
+         - Bu dosya projenin tek bir renk merkezi (single source of truth)dır.
+           Her renk değeri buradan XML ile参照 edilmelidir;
+           kodda (Java/Kotlin) doğrudan #RRGGBB yazımından kaçınılmalıdır.
+         - Yeni bir ekran açarken sadece bu dosyadan renkleri seçin;
+           projeye özel brand rengi değişikliği tek bir yerden yapılmalıdır.
+         - Koyu tema (dark theme) desteği eklenirse values-night/colors.xml
+           adıyla ayrı bir dosya oluşturulmalı; bu dosyada sadece ışık
+           tema renkleri bulunur.
+         ============================================================ -->
+
+    <!-- UYARI: Renkleri doğrudan layout dosyalarında #FFFFFF şeklinde
+         yazmayın. Böylece tema değişikliği yaparken her ekranı tek tek
+         düzeltmek zorunda kalmazsınız. Her zaman @color/… biçimini
+         kullanın. -->
+
+    <!-- Marka birincil rengi (ana eylem butonları, aktif simgeler, app bar rengi) -->
+    <color name="color_primary">#6366F1</color>
+    <color name="color_primary_dark">#4F46E5</color>
+    <color name="color_primary_light">#818CF8</color>
+
+    <!-- Marka ikincil rengi (ara eylemler, vurgular) -->
+    <color name="color_secondary">#10B981</color>
+    <color name="color_secondary_dark">#059669</color>
+
+    <!-- Arka plan rengi (ekranların ana arkaplanı) -->
+    <color name="color_background">#FFFFFF</color>
+
+    <!-- Yüzey rengi (kartlar, paper, dialoglar, bottom sheet) -->
+    <color name="color_surface">#F8FAFC</color>
+
+    <!-- Ana metin rengi (başlıklar, önemli etiketler) -->
+    <color name="color_text_primary">#0F172A</color>
+
+    <!-- İkincil metin rengi (açıklamalar, alt metinler) -->
+    <color name="color_text_secondary">#64748B</color>
+
+    <!-- Devre dışı / pasif metin ve simgeler -->
+    <color name="color_text_disabled">#94A3B8</color>
+
+    <!-- Hata / uyarı rengi -->
+    <color name="color_error">#EF4444</color>
+
+    <!-- Başarı / onay rengi -->
+    <color name="color_success">#22C55E</color>
+
+    <!-- Ayırıcı çizgi rengi (listeler arası, bölümler arası) -->
+    <color name="color_divider">#E2E8F0</color>
+
+    <!-- Kenarlık (border) rengi -->
+    <color name="color_border">#CBD5E1</color>
+
+    <!-- İkincil arka plan (alt section'lar, geçiş alanları) -->
+    <color name="color_background_secondary">#F1F5F9</color>
+
+    <!-- UYARI: color_primary ve color_primary_dark yanlış kullanılabilir.
+         color_primary_dark yalnızca status bar veya çok koyu vurgular için
+         kullanılmalıdır; normal buton arka planı için color_primary
+         tercih edilmelidir. -->
+
+</resources>

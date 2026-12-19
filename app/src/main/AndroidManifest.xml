@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.temelarayuz">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - ANDROIDMANIFEST.XML:
+         - Bu dosya uygulamanın tanıtım dosyasıdır. Tüm Activity'ler,
+           hizmetler, alıcılar ve izinler burada bildirilmelidir.
+         - Eğer Özellik A (giriş/kayıt) gerekmiyorsa, AuthActivity
+           satırını ve activity_auth.xml dosyasını birlikte kaldırın.
+         ============================================================ -->
+
+    <!-- UYARI: package adı app/build.gradle'daki applicationId ile
+           aynı olmalıdır. Farklı bir değer kullanılırsa derleme
+           ve çalışma zamanında sınıf bulunamama hatası alabilirsiniz. -->
+
+    <!-- UYARI: Her Activity'nin android:theme="@style/AppTheme"
+           (veya bir alt temas) tanımlı olmalıdır. Tema tanımlanmazsa
+           varsayılan Material tema devreye girer ve stil efektleri
+           görünmez. -->
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_title"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- Ana ekran Activity'si -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Giriş / Kayıt Activity'si (Özellik A - İsteğe Bağlı) -->
+        <!-- Eğer giriş/kayıt özelliği gerekmiyorsa bu activity'yi ve
+             activity_auth.xml dosyasını birlikte kaldırın. -->
+        <activity
+            android:name=".AuthActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize"/>
+
+        <!-- Ayarlar Activity'si -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme"/>
+
+        <!-- UYARI: Fragment'ler (DetailFragment, FormFragment,
+              SearchResultsFragment) burada doğrudan bildirilmez;
+              NavController ile dinamik olarak yüklenir. -->
+    </application>
+
+</manifest>

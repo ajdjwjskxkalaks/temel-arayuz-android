@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/searchResultsFragment">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - NAVIGATION GRAPH:
+         - Bu dosya sadece Fragment'ler arası gezinme rotalarını tanımlar.
+         - Activity'ler (MainActivity, AuthActivity, SettingsActivity)
+           doğrudan AndroidManifest.xml'de bildirilir, buraya yazılmaz.
+         - Her <fragment> için benzersiz android:id ve android:name
+           (sınıf yolu) tanımlanmalıdır.
+         - app:startDestination, NavHostFragment açıldığında ilk
+           gösterilecek fragment'i belirler.
+         ============================================================ -->
+
+    <!-- UYARI: android:name içindeki sınıf adı projenizdeki gerçek
+           Fragment sınıfıyla eşleşmeli; aksi takdirde
+           ClassNotFoundException alınabilir. -->
+
+    <!-- Arama sonuçları fragment'i (başlangıç ekranı) -->
+    <fragment
+        android:id="@+id/searchResultsFragment"
+        android:name=".SearchResultsFragment"
+        android:label="@string/search_title"/>
+
+    <!-- Detay fragment'i -->
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name=".DetailFragment"
+        android:label="@string/detail_title">
+        <argument
+            android:name="itemId"
+            app:argType="string"
+            app:nullable="true"/>
+    </fragment>
+
+    <!-- Form fragment'i -->
+    <fragment
+        android:id="@+id/formFragment"
+        android:name=".FormFragment"
+        android:label="@string/form_title"/>
+
+    <!-- UYARI: Özellik A (AuthActivity) gerekmiyorsa bu fragment/activity
+           tanımlamaları sadece nav_graph'da değil, aynı zamanda
+           AndroidManifest.xml'de de silinmelidir. -->
+
+</navigation>

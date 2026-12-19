@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - KARANLIK MOD (DARK MODE):
+         - Bu dosya sistem koyu tema ayarı etkin olduğunda
+           values/colors.xml'deki değerleri override eder.
+         - Sadece renk değerleri burada bulunur; boyut ve stil
+           tanımlamaları values/dimens.xml ve values/styles.xml'den
+           devralınır (override edilmeye gerek yoksa).
+         - Koyu temada arkaplan koyu, metinler açık olmalı;
+           kontrast oranları erişilebilirlik standartlarına uygun
+           olmalıdır (WCAG AA en az 4.5:1).
+         ============================================================ -->
+
+    <!-- Marka renkleri (koyu tema için biraz daha koyu/satürre sürümlü) -->
+    <color name="color_primary">#818CF8</color>
+    <color name="color_primary_dark">#6366F1</color>
+    <color name="color_primary_light">#A5B4FC</color>
+
+    <color name="color_secondary">#34D399</color>
+    <color name="color_secondary_dark">#10B981</color>
+
+    <!-- Arka plan rengi (koyu tema: koyu gri/siyah) -->
+    <color name="color_background">#0F172A</color>
+
+    <!-- Yüzey rengi (kartlar, paper, dialoglar) -->
+    <color name="color_surface">#1E293B</color>
+
+    <!-- Ana metin rengi (koyu tema: beyaz/beyaz-gri) -->
+    <color name="color_text_primary">#F8FAFC</color>
+
+    <!-- İkincil metin rengi (koyu tema: açık gri) -->
+    <color name="color_text_secondary">#94A3B8</color>
+
+    <!-- Devre dışı metin -->
+    <color name="color_text_disabled">#475569</color>
+
+    <!-- Hata rengi (koyu tema için daha yumuşak kırmızı) -->
+    <color name="color_error">#F87171</color>
+
+    <!-- Başarı rengi -->
+    <color name="color_success">#4ADE80</color>
+
+    <!-- Ayırıcı çizgi (koyu tema: daha koyu gri) -->
+    <color name="color_divider">#334155</color>
+
+    <!-- Kenarlık rengi -->
+    <color name="color_border">#475569</color>
+
+    <!-- İkincil arka plan -->
+    <color name="color_background_secondary">#1E293B</color>
+
+    <!-- UYARI: values-night/colors.xml'de sadece renk tanımlamaları
+           olmalıdır. dimen veya style tanımlaması yazmayın. -->
+
+</resources>

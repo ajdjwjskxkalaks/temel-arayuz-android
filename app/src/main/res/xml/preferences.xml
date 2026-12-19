@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - TERCIH DOSYASI (preferences.xml):
+         - Bu dosya SettingsActivity tarafından yüklenen tercih ekranını tanımlar.
+         - SwitchPreferenceCompat (karanlık mod) ve ListPreference (tema/dil)
+           burada tanımlanmıştır.
+         ============================================================ -->
+
+    <PreferenceCategory
+        android:title="@string/settings_title"
+        android:key="category_appearance">
+
+        <SwitchPreferenceCompat
+            android:key="pref_dark_mode"
+            android:title="@string/dark_mode"
+            android:summary="@string/dark_mode_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="false"/>
+
+        <ListPreference
+            android:key="pref_theme_mode"
+            android:title="@string/theme_mode"
+            android:summary="@string/theme_mode_summary"
+            android:entries="@array/theme_entries"
+            android:entryValues="@array/theme_entry_values"
+            android:defaultValue="system"
+            app:iconSpaceReserved="false"/>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/nav_profile"
+        android:key="category_account">
+
+        <Preference
+            android:key="pref_logout"
+            android:title="@string/pref_logout_title"
+            app:iconSpaceReserved="false"/>
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

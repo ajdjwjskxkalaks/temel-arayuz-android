@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ANA EKRAN (activity_main.xml) -->
+    <string name="app_title">App Title</string>
+    <string name="app_subtitle">Subtitle or status text</string>
+    <string name="fab_add_content_description">Add new</string>
+
+    <!-- ALT NAVİGASYON (bottom_nav_menu.xml) -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- ÜST ÇUBUK EYLEMLERİ (main_top_actions.xml) -->
+    <string name="action_search">Search</string>
+    <string name="action_notifications">Notifications</string>
+    <string name="action_settings">Settings</string>
+
+    <!-- ÖGE KARTI (item_card.xml) -->
+    <string name="item_title_placeholder">Title goes here</string>
+    <string name="item_description_placeholder">Description goes here</string>
+    <string name="item_icon_content_description">Item icon</string>
+    <string name="item_chevron_content_description">Chevron right</string>
+
+    <!-- BOŞ DURUM (view_empty_state.xml) -->
+    <string name="empty_title">No content yet</string>
+    <string name="empty_description">You can start adding content.</string>
+    <string name="empty_action_button">Add First Item</string>
+    <string name="empty_icon_content_description">Empty state icon</string>
+
+    <!-- HATA DURUMU (view_error_state.xml) -->
+    <string name="error_title">An error occurred</string>
+    <string name="error_description">Check your internet connection and try again.</string>
+    <string name="error_retry_button">Try Again</string>
+    <string name="error_icon_content_description">Error icon</string>
+
+    <!-- AYARLAR / KARANLIK MOD (activity_settings.xml) -->
+    <string name="settings_title">Settings</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="dark_mode_summary">Changes the app theme</string>
+    <string name="language">Language</string>
+    <string name="language_summary">Select app language</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">Follow system</string>
+
+    <!-- Theme mode and account preferences -->
+    <string name="theme_mode">Theme Mode</string>
+    <string name="theme_mode_summary">Select app theme</string>
+    <string name="pref_logout_title">Log Out</string>
+    <string name="auth_logo_content_description">App logo</string>
+
+    <!-- DETAY EKRANI (fragment_detail.xml) -->
+    <string name="detail_title">Details</string>
+    <string name="detail_description_placeholder">Details description goes here</string>
+    <string name="detail_action_save">Save</string>
+    <string name="detail_action_share">Share</string>
+    <string name="detail_metadata_date">Date</string>
+    <string name="detail_metadata_author">Author</string>
+
+    <!-- FORM EKRANI (fragment_form.xml) -->
+    <string name="form_title">Enter Information</string>
+    <string name="form_name_hint">Full name</string>
+    <string name="form_email_hint">Email address</string>
+    <string name="form_agree_terms">I agree to the terms</string>
+    <string name="form_submit">Submit</string>
+    <string name="form_cancel">Cancel</string>
+
+    <!-- ARAMA SONUÇLARI EKRANI (fragment_search_results.xml) -->
+    <string name="search_title">Search Results</string>
+    <string name="search_hint">Search...</string>
+    <string name="search_no_results">No results found</string>
+    <string name="search_searching">Searching...</string>
+
+    <!-- SPLASH EKRANI -->
+    <string name="splash_app_name">App Name</string>
+
+    <!-- ÖZELLİK A: KİMLİK DOĞRULAMA (LOGIN / REGISTER) -->
+    <string name="auth_title">Sign in</string>
+    <string name="auth_subtitle">Continue by signing in to your account</string>
+    <string name="login_button">Sign In</string>
+    <string name="register_button">Register</string>
+    <string name="email_hint">Email address</string>
+    <string name="password_hint">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="dont_have_account">Don't have an account?</string>
+    <string name="already_have_account">Already have an account?</string>
+    <string name="welcome_back">Welcome back</string>
+    <string name="create_account">Create new account</string>
+
+    <!-- KIMLIK DOĞRULAMA HATA MESAJLARI (AuthActivity.kt) -->
+    <string name="auth_error_email_empty">Enter your email address</string>
+    <string name="auth_error_email_invalid">Enter a valid email address</string>
+    <string name="auth_error_password_empty">Enter your password</string>
+    <string name="auth_error_password_short">Password must be at least 6 characters</string>
+
+    <!-- AYAR KARTI (item_card_switch.xml) -->
+    <string name="switch_title_placeholder">Setting title</string>
+    <string name="switch_subtitle_placeholder">Setting description</string>
+
+</resources>

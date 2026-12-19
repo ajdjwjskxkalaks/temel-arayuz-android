@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    tools:context=".SearchResultsFragment">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - ARAMA SONUÇLARI EKRANI (fragment_search_results.xml):
+         - Arama çubuğu en üstte, sonuç listesi RecyclerView'de aşağıda olur.
+         - Sonuç yoksa view_empty_state.xml, hata varsa view_error_state.xml
+           gösterilir; bu görünümler kodla değiştirilmelidir.
+         ============================================================ -->
+
+    <!-- UYARI: RecyclerView'in layout_width ve layout_height'ı
+         match_parent olmalı; wrap_content kullanmak performans
+         sorunlarına neden olur. -->
+
+    <!-- Arama çubuğu -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/search_input_layout"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/search_hint"
+        android:layout_margin="@dimen/spacing_screen_padding"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/search_edit_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:imeOptions="actionSearch"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Sonuç sayısı / durum metni -->
+    <TextView
+        android:id="@+id/search_count"
+        style="@style/Widget.App.TextView.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/search_searching"
+        android:layout_marginStart="@dimen/spacing_screen_padding"
+        android:layout_marginTop="@dimen/spacing_small"
+        app:layout_constraintTop_toBottomOf="@id/search_input_layout"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Sonuç listesi -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/search_results_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_medium"
+        android:clipToPadding="false"
+        android:padding="@dimen/spacing_screen_padding"
+        app:layout_constraintTop_toBottomOf="@id/search_count"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_card"/>
+
+    <!-- Boş durum (kodla göster/gizle) -->
+    <include
+        android:id="@+id/search_empty_state"
+        layout="@layout/view_empty_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+    <!-- Hata durumu (kodla göster/gizle) -->
+    <include
+        android:id="@+id/search_error_state"
+        layout="@layout/view_error_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

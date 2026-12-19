@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - TABLET / GENİŞ EKRAN (sw600dp):
+         - Bu dosya en kısa kenar 600dp ve üzeri cihazlarda (tablet,
+           katlanabilir telefonlar, Chromebook) otomatik devreye girer.
+         - Telefonlardaki değerleri override eder; tabletlerde daha
+           geniş aralıklar ve büyük bileşenler kullanılır.
+         - values/dimens.xml'deki her değer burada yeniden tanımlanmak
+           ZORUNDA DEĞİLDİR; sadece tablet'de farklı olması istenenler
+           override edilir.
+         ============================================================ -->
+
+    <!-- UYARI: sw600dp klasörü sadece en kısa kenar 600dp ve üzeri
+           cihazları kapsar. Daha büyük tabletler (sw720dp, sw960dp)
+           için ayrı klasörler açılabilir. -->
+
+    <!-- Ekran kenar boşlukları (tablet için daha geniş) -->
+    <dimen name="spacing_screen_padding">24dp</dimen>
+    <dimen name="spacing_screen_padding_wide">32dp</dimen>
+
+    <!-- Bileşenler arası aralık (tablet için biraz daha büyük) -->
+    <dimen name="spacing_small">12dp</dimen>
+    <dimen name="spacing_medium">24dp</dimen>
+    <dimen name="spacing_large">32dp</dimen>
+    <dimen name="spacing_xlarge">48dp</dimen>
+
+    <!-- İçerik kenar boşlukları (kart içi padding) -->
+    <dimen name="padding_card">24dp</dimen>
+    <dimen name="padding_card_compact">20dp</dimen>
+    <dimen name="padding_section">28dp</dimen>
+
+    <!-- Buton yüksekliği (tablet için daha büyük) -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_small">44dp</dimen>
+    <dimen name="button_padding_horizontal">32dp</dimen>
+
+    <!-- Kenar yuvarlaklığı (tablet için biraz daha yuvarlak) -->
+    <dimen name="corner_small">8dp</dimen>
+    <dimen name="corner_medium">12dp</dimen>
+    <dimen name="corner_large">16dp</dimen>
+    <dimen name="corner_circle">1000dp</dimen>
+
+    <!-- Eşya (icon) boyutları (tablet için daha büyük) -->
+    <dimen name="icon_size_small">20dp</dimen>
+    <dimen name="icon_size_medium">28dp</dimen>
+    <dimen name="icon_size_large">40dp</dimen>
+    <dimen name="icon_size_xlarge">64dp</dimen>
+
+    <!-- Alt navigasyon bar yüksekliği -->
+    <dimen name="bottom_nav_height">64dp</dimen>
+
+    <!-- Üst çubuk (app bar) yüksekliği -->
+    <dimen name="app_bar_height">64dp</dimen>
+
+    <!-- Yazı boyutları (tablet için biraz daha büyük) -->
+    <dimen name="text_size_caption">12sp</dimen>
+    <dimen name="text_size_small">14sp</dimen>
+    <dimen name="text_size_body">16sp</dimen>
+    <dimen name="text_size_body_large">18sp</dimen>
+    <dimen name="text_size_subtitle">20sp</dimen>
+    <dimen name="text_size_title">24sp</dimen>
+    <dimen name="text_size_headline">28sp</dimen>
+    <dimen name="text_size_display">36sp</dimen>
+
+    <!-- UYARI: Tabletlerde yazı boyutlarını fazla büyütmeyin;
+           okunabilirlik artmalı ancak metin taşmamalıdır. -->
+
+</resources>

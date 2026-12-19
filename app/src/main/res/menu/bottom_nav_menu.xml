@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI:
+         - Bu dosya alt navigasyon çubuğundaki sekme tanımlarını içerir.
+         - Her sekme için android:id sabit kalmalı; BottomNavigationView
+           ile bu id'ler üzerinden seçilen sekme takip edilir.
+         - Sekme sayısı 3 ile 5 arasında tutulmalı; daha fazla sekme
+           ekranı yükseklikte daraltabilir ve karışık görünüm oluşturur.
+         ============================================================ -->
+
+    <!-- UYARI: android:icon referansındaki drawable yoksa uygulama
+         çalışırken çökme (crash) verebilir. Her ikon için
+         res/drawable/ içindeki ic_* dosyalarının var olduğundan emin olun. -->
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="@string/nav_home"/>
+
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/nav_search"/>
+
+    <item
+        android:id="@+id/nav_favorites"
+        android:icon="@drawable/ic_favorite"
+        android:title="@string/nav_favorites"/>
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile"/>
+
+</menu>

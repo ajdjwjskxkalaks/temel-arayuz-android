@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    android:fillViewport="true"
+    tools:context=".DetailFragment">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - DETAY EKRANI (fragment_detail.xml):
+         - İçerik detayını gösteren ekran şablonudur.
+         - Başlık, görsel, açıklama ve meta bilgiler (tarih, yazar vb.)
+           Fragment/ViewModel tarafından doldurulur.
+         - Altta eylem butonları (Kaydet, Paylaş) bulunur.
+         ============================================================ -->
+
+    <!-- UYARI: NestedScrollView içinde CoordinatorLayout davranışları
+         (örn. collapsing toolbar) doğru çalışmayabilir. Basit detay
+         ekranları için NestedScrollView yeterlidir. -->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_screen_padding">
+
+        <!-- İçerik görseli -->
+        <ImageView
+            android:id="@+id/detail_image"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/icon_size_xlarge"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:contentDescription="@string/item_icon_content_description"
+            android:src="@drawable/ic_placeholder"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="16:9"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <!-- Başlık -->
+        <TextView
+            android:id="@+id/detail_title"
+            style="@style/Widget.App.TextView.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_title"
+            android:layout_marginTop="@dimen/spacing_large"
+            app:layout_constraintTop_toBottomOf="@id/detail_image"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Açıklama -->
+        <TextView
+            android:id="@+id/detail_description"
+            style="@style/Widget.App.TextView.Body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_description_placeholder"
+            android:layout_marginTop="@dimen/spacing_medium"
+            app:layout_constraintTop_toBottomOf="@id/detail_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Meta bilgiler satırı (tarih, yazar) -->
+        <LinearLayout
+            android:id="@+id/detail_meta_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/spacing_large"
+            app:layout_constraintTop_toBottomOf="@id/detail_description"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                style="@style/Widget.App.TextView.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/detail_metadata_date"
+                android:gravity="start"/>
+
+            <TextView
+                style="@style/Widget.App.TextView.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/detail_metadata_author"
+                android:gravity="end"/>
+        </LinearLayout>
+
+        <!-- Ayırıcı -->
+        <View
+            android:id="@+id/detail_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/color_divider"
+            android:layout_marginTop="@dimen/spacing_large"
+            app:layout_constraintTop_toBottomOf="@id/detail_meta_row"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Eylem butonları -->
+        <LinearLayout
+            android:id="@+id/detail_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/spacing_large"
+            app:layout_constraintTop_toBottomOf="@id/detail_divider"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <Button
+                android:id="@+id/detail_save_button"
+                style="@style/Widget.App.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/detail_action_save"
+                android:layout_marginEnd="@dimen/spacing_small"/>
+
+            <Button
+                android:id="@+id/detail_share_button"
+                style="@style/Widget.App.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/detail_action_share"
+                android:layout_marginStart="@dimen/spacing_small"/>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

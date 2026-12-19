@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - ÇOK DILLI DESTEK (i18n / l10n):
+         - Bu dosya varsayılan dil (Türkçe) string kaynaklarını içerir.
+         - Layout ve menü dosyalarında asla doğrudan metin yazılmamalıdır;
+           her zaman @string/anahtar referansı kullanılmalıdır.
+         - Yeni bir dil ekleneğinde values-<dil_kodu>/ klasörü açılıp aynı
+           anahtarlarla ayrı bir strings.xml oluşturulmalıdır.
+           Örn: values-en/ (İngilizce), values-de/ (Almanca), values-ar/ (Arapça).
+         - Android, cihazın dil ayarına göre uygun values-<dil>/ klasöründeki
+           dosyayı otomatik seçer.
+         ============================================================ -->
+
+    <!-- UYARI: Doğrudan layout içinde android:text="Merhaba" yazımı
+         çok dilli desteği engeller. Her metin buraya anahtar-değer
+         olarak eklenip layout'tan @string/… ile çağrılmalıdır. -->
+
+    <!-- UYARI: String anahtarları tüm dil dosyalarında AYNI olmalıdır.
+           Sadece değerler (sağ taraf) değişir. Anahtar silinirse veya
+           adlandırılması değişirse o dili kullanan cihazlarda
+           Resources.NotFoundException ile çökme yaşanabilir. -->
+
+    <!-- ============================================================
+         ANA EKRAN (activity_main.xml)
+         ============================================================ -->
+    <string name="app_title">Uygulama Başlığı</string>
+    <string name="app_subtitle">Alt başlık veya durum metni</string>
+    <string name="fab_add_content_description">Yeni ekle</string>
+
+    <!-- ============================================================
+         ALT NAVİGASYON (bottom_nav_menu.xml)
+         ============================================================ -->
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_search">Ara</string>
+    <string name="nav_favorites">Favoriler</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- ============================================================
+         ÜST ÇUBUK EYLEMLERİ (main_top_actions.xml)
+         ============================================================ -->
+    <string name="action_search">Ara</string>
+    <string name="action_notifications">Bildirimler</string>
+    <string name="action_settings">Ayarlar</string>
+
+    <!-- ============================================================
+         ÖGE KARTI (item_card.xml)
+         ============================================================ -->
+    <string name="item_title_placeholder">Başlık buraya gelecek</string>
+    <string name="item_description_placeholder">Açıklama metni buraya gelecek</string>
+    <string name="item_icon_content_description">Öge simgesi</string>
+    <string name="item_chevron_content_description">İleri yön işareti</string>
+
+    <!-- ============================================================
+         BOŞ DURUM (view_empty_state.xml)
+         ============================================================ -->
+    <string name="empty_title">Henüz içerik yok</string>
+    <string name="empty_description">İçerik eklemeye başlayabilirsiniz.</string>
+    <string name="empty_action_button">İlk Ögeyi Ekle</string>
+    <string name="empty_icon_content_description">Boş durum simgesi</string>
+
+    <!-- ============================================================
+         HATA DURUMU (view_error_state.xml)
+         ============================================================ -->
+    <string name="error_title">Bir hata oluştu</string>
+    <string name="error_description">İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="error_retry_button">Yeniden Dene</string>
+    <string name="error_icon_content_description">Hata simgesi</string>
+
+    <!-- ============================================================
+         AYARLAR / KARANLIK MOD (activity_settings.xml)
+         ============================================================ -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="dark_mode">Karanlık Mod</string>
+    <string name="dark_mode_summary">Arayüz Şemasını değiştirir</string>
+    <string name="language">Dil</string>
+    <string name="language_summary">Uygulama dilini seçin</string>
+    <string name="theme_light">Aydınlık</string>
+    <string name="theme_dark">Karanlık</string>
+    <string name="theme_system">Sistem ayarını takip et</string>
+
+    <!-- Teman modu ve hesap tercihleri -->
+    <string name="theme_mode">Tema Modu</string>
+    <string name="theme_mode_summary">Arayüz temasını seçin</string>
+    <string name="pref_logout_title">Çıkış Yap</string>
+    <string name="auth_logo_content_description">Uygulama logosu</string>
+
+    <!-- ============================================================
+         DETAY EKRANI (fragment_detail.xml)
+         ============================================================ -->
+    <string name="detail_title">Detay</string>
+    <string name="detail_description_placeholder">Detay açıklaması buraya gelecek</string>
+    <string name="detail_action_save">Kaydet</string>
+    <string name="detail_action_share">Paylaş</string>
+    <string name="detail_metadata_date">Tarih</string>
+    <string name="detail_metadata_author">Yazar</string>
+
+    <!-- ============================================================
+         FORM EKRANI (fragment_form.xml)
+         ============================================================ -->
+    <string name="form_title">Bilgi Girin</string>
+    <string name="form_name_hint">İsim soyisim</string>
+    <string name="form_email_hint">E-posta adresi</string>
+    <string name="form_agree_terms">Şartları kabul ediyorum</string>
+    <string name="form_submit">Gönder</string>
+    <string name="form_cancel">İptal</string>
+
+    <!-- ============================================================
+         ARAMA SONUÇLARI EKRANI (fragment_search_results.xml)
+         ============================================================ -->
+    <string name="search_title">Arama Sonuçları</string>
+    <string name="search_hint">Arama yapın...</string>
+    <string name="search_no_results">Sonuç bulunamadı</string>
+    <string name="search_searching">Aranıyor...</string>
+
+    <!-- ============================================================
+         SPLASH EKRANI
+         ============================================================ -->
+    <string name="splash_app_name">Uygulama Adı</string>
+
+    <!-- ============================================================
+         ÖZELLİK A: KİMLİK DOĞRULAMA (GİRİŞ / KAYIT OL)
+         Bu bölüm isteğe bağlıdır. Uygulamanız giriş/kayıt gerektirmiyorsa
+         ilgili dosyaları ve manifest kaydını güvenle kaldırabilirsiniz.
+         ============================================================ -->
+    <string name="auth_title">Giriş yap</string>
+    <string name="auth_subtitle">Hesabınıza giriş yaparak devam edin</string>
+    <string name="login_button">Giriş Yap</string>
+    <string name="register_button">Kayıt Ol</string>
+    <string name="email_hint">E-posta adresi</string>
+    <string name="password_hint">Şifre</string>
+    <string name="forgot_password">Şifremi unuttum</string>
+    <string name="dont_have_account">Hesabınız yok mu?</string>
+    <string name="already_have_account">Zaten hesabınız var mı?</string>
+    <string name="welcome_back">Hoş geldiniz</string>
+    <string name="create_account">Yeni hesap oluşturun</string>
+
+</resources>

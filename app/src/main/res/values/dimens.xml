@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI:
+         - Tüm genişlik, yükseklik, kenar boşluğu (margin), dolgu (padding)
+           ve yazı boyutu değerleri burada tek bir kaynaktan yönetilir.
+           Kodda hard-coded dp/sp değeri (örn. android:layout_width="16dp")
+           yazılmamalı; her zaman @dimen/… referansı kullanılmalıdır.
+         - Farklı ekran boyutları için values-sw600dp/dimens.xml gibi
+           yeni klasörler eklenebilir; tabletlerde daha geniş aralıklar
+           burada override edilmelidir.
+         ============================================================ -->
+
+    <!-- UYARI: Layout dosyalarında dp/sp yerine px birimi kullanmayın.
+         px cihazın fiziksel piksel cinsindendir ve farklı ekran
+         yoğunluklarında farklı görünür. Her zaman dp (boyut) ve sp
+         (yazı) birimleri kullanın. -->
+
+    <!-- Ekran kenar boşlukları (sayfa içi genel padding) -->
+    <dimen name="spacing_screen_padding">16dp</dimen>
+    <dimen name="spacing_screen_padding_wide">24dp</dimen>
+
+    <!-- Bileşenler arası küçük aralık -->
+    <dimen name="spacing_xsmall">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="spacing_xlarge">32dp</dimen>
+
+    <!-- İçerik kenar boşlukları (kart içi padding) -->
+    <dimen name="padding_card">16dp</dimen>
+    <dimen name="padding_card_compact">12dp</dimen>
+    <dimen name="padding_section">20dp</dimen>
+
+    <!-- Buton yüksekliği ve yatay padding -->
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_height_small">40dp</dimen>
+    <dimen name="button_padding_horizontal">24dp</dimen>
+
+    <!-- Kenar yuvarlaklığı (corner radius) -->
+    <dimen name="corner_small">4dp</dimen>
+    <dimen name="corner_medium">8dp</dimen>
+    <dimen name="corner_large">12dp</dimen>
+    <dimen name="corner_circle">1000dp</dimen>
+
+    <!-- Eşya (icon) boyutları -->
+    <dimen name="icon_size_small">16dp</dimen>
+    <dimen name="icon_size_medium">24dp</dimen>
+    <dimen name="icon_size_large">32dp</dimen>
+    <dimen name="icon_size_xlarge">48dp</dimen>
+
+    <!-- Alt navigasyon bar yüksekliği -->
+    <dimen name="bottom_nav_height">56dp</dimen>
+
+    <!-- Üst çubuk (app bar) yüksekliği -->
+    <dimen name="app_bar_height">56dp</dimen>
+
+    <!-- Yazı boyutları (sp) -->
+    <dimen name="text_size_caption">10sp</dimen>
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_body_large">16sp</dimen>
+    <dimen name="text_size_subtitle">18sp</dimen>
+    <dimen name="text_size_title">20sp</dimen>
+    <dimen name="text_size_headline">24sp</dimen>
+    <dimen name="text_size_display">32sp</dimen>
+
+    <!-- Satır arası boşluk (line height multiplier için referans) -->
+    <dimen name="line_spacing_extra">4sp</dimen>
+
+    <!-- UYARI: text_size_display gibi büyük değerleri uzun metinlerde
+         kullanmayın; metin kırpılabilir veya taşabilir. Büyük başlıklar
+         için mutlaka android:maxLines ve android:ellipsize tanımlayın. -->
+
+</resources>

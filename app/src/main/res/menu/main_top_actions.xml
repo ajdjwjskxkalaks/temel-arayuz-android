@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI:
+         - Bu dosya üst çubuktaki eylem menüsünü tanımlar.
+         - Eylemler için showAsAuto/ifRoom/never değerleri kullanılır;
+           çok fazla "ifRoom" eklerseniz bazı eylemler görünmez
+           kalabilir (dışa geçer).
+         ============================================================ -->
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/action_search"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/action_notifications"
+        android:icon="@drawable/ic_notifications"
+        android:title="@string/action_notifications"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/action_settings"
+        app:showAsAction="never"/>
+
+</menu>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI - SPLASH EKRANI (splash_background.xml):
+         - Uygulama başlangıcında gösterilen splash ekran arka planıdır.
+         - Arka plan rengi ve orta konumdaki logo/ikondan oluşur.
+         ============================================================ -->
+
+    <!-- UYARI: Bu drawable styles.xml'de AppTheme.Splash'ın
+         android:windowBackground'ı olarak ayarlanmalıdır. Aksi
+         takdirde splash ekran görünmez. -->
+
+    <!-- Arka plan (varsayılan tema rengi) -->
+    <item android:drawable="@color/color_background"/>
+
+    <!-- Merkezdeki simge -->
+    <item>
+        <bitmap
+            android:src="@drawable/ic_placeholder"
+            android:gravity="center"/>
+    </item>
+
+</layer-list>

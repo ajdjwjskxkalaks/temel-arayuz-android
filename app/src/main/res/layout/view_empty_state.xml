@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/color_background">
+
+    <!-- ============================================================
+         AI KULLANIM NOTLARI:
+         - Bu bir "boş durum" (empty state) şablonudur. Veri yoktur
+          ığında içerik alanının yerine bu görünüm konur.
+         - Görsel (simge), başlık ve açıklama metinleri projeye göre
+           özelleştirilmelidir. "Yeniden dene" veya "Ekle" butonu
+           isteğe bağlıdır.
+         ============================================================ -->
+
+    <!-- UYARI: Bu görünüm görünür/görünmez durumları Fragment veya
+         ViewModel tarafından yönetilmelidir. Doğrudan XML'de
+         android:visibility="gone" olarak bırakılıp kodda kontrol
+         edilmezse, veri yok olduğunda ekran boş kalır ve kullanıcı
+         bunu bir hata olarak yorumlayabilir. -->
+
+    <ImageView
+        android:id="@+id/empty_icon"
+        android:layout_width="@dimen/icon_size_xlarge"
+        android:layout_height="@dimen/icon_size_xlarge"
+        android:contentDescription="@string/empty_icon_content_description"
+        android:src="@drawable/ic_empty"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVerticalBias="0.4"/>
+
+    <TextView
+        android:id="@+id/empty_title"
+        style="@style/Widget.App.TextView.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/empty_title"
+        android:gravity="center"
+        android:textAlignment="center"
+        app:layout_constraintTop_toBottomOf="@id/empty_icon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_medium"/>
+
+    <TextView
+        android:id="@+id/empty_description"
+        style="@style/Widget.App.TextView.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/empty_description"
+        android:gravity="center"
+        android:textAlignment="center"
+        app:layout_constraintTop_toBottomOf="@id/empty_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_small"
+        android:paddingHorizontal="@dimen/spacing_screen_padding"/>
+
+    <Button
+        android:id="@+id/empty_action_button"
+        style="@style/Widget.App.Button.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/empty_action_button"
+        app:layout_constraintTop_toBottomOf="@id/empty_description"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_large"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
