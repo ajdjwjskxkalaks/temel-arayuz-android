@@ -1,12 +1,15 @@
 package com.example.temelarayuz
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.temelarayuz.databinding.FragmentSearchResultsBinding
+import com.example.temelarayuz.databinding.ItemCardBinding
 
 /**
  * Arama sonuçları ekranı fragment'i.
@@ -31,12 +34,20 @@ class SearchResultsFragment : Fragment() {
 
         // RecyclerView yapılandırması
         binding.searchResultsList.layoutManager = LinearLayoutManager(requireContext())
-        // Adapter buraya atanacak: binding.searchResultsList.adapter = SearchAdapter()
+        binding.searchResultsList.adapter = SearchAdapter(requireContext(), emptyList()) { item ->
+            findNavController().navigate(R.id.detailFragment, bundleOf("itemId" to item))
+        }
 
-        // Arama metni değişimini dinle
+        // Arama butonu tıklaması
+        binding.search_button.setOnClickListener {
+            val query = binding.searchEditText.text.toString().trim()
+            performSearch(query)
+        }
+
+        // Arama metni değişimini dinle (Enter/IME_ACTION_SEARCH)
         binding.searchEditText.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
-                performSearch(binding.searchEditText.text.toString())
+                performSearch(binding.searchEditText.text.toString().trim())
                 true
             } else {
                 false
@@ -47,19 +58,70 @@ class SearchResultsFragment : Fragment() {
     private fun performSearch(query: String) {
         if (query.isEmpty()) {
             binding.searchCount.text = getString(R.string.search_hint)
+            binding.searchResultsList.adapter = SearchAdapter(requireContext(), emptyList()) { item ->
+                findNavController().navigate(R.id.detailFragment, bundleOf("itemId" to item))
+            }
+            binding.searchEmptyState.visibility = android.view.View.GONE
+            binding.searchErrorState.visibility = android.view.View.GONE
             return
         }
 
         binding.searchCount.text = getString(R.string.search_searching)
+        binding.searchEmptyState.visibility = android.view.View.GONE
+        binding.searchErrorState.visibility = android.view.View.GONE
 
-        // Burada Repository/ViewModel üzerinden arama yapılır
-        // Sonuçlara göre:
-        // - binding.searchEmptyState.visibility = View.VISIBLE / View.GONE
-        // - binding.searchErrorState.visibility = View.VISIBLE / View.GONE
-        // - binding.searchResultsList.adapter = SearchAdapter(results)
+        // Simüle edilmiş arama sonuçları (gerçek uygulama Repository/ViewModel'den gelecek)
+        val results = listOf(
+            "$query - Sonuç 1",
+            "$query - Sonuç 2",
+            "$query - Sonuç 3"
+        )
+
+        binding.searchCount.text = getString(R.string.search_no_results)
+        if (results.isNotEmpty()) {
+            binding.searchCount.text = "${results.size} sonuç bulundu"
+        }
+
+        binding.searchResultsList.adapter = SearchAdapter(requireContext(), results) { item ->
+            findNavController().navigate(R.id.detailFragment, bundleOf("itemId" to item))
+        }
+
+        if (results.isEmpty()) {
+            binding.searchEmptyState.visibility = android.view.View.VISIBLE
+        }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+    }
+
+    /**
+     * Arama sonuçları için basit RecyclerView adapter'ı.
+     */
+    class SearchAdapter(
+        private val context: Context,
+        private val items: List<String>,
+        private val onItemClick: (String) -> Unit
+    ) : androidx.recyclerview.widget.RecyclerView.Adapter<SearchAdapter.ViewHolder>() {
+
+        class ViewHolder(val binding: ItemCardBinding) :
+            androidx.recyclerview.widget.RecyclerView.ViewHolder(binding.root)
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val layoutInflater = LayoutInflater.from(parent.context)
+            val binding = ItemCardBinding.inflate(layoutInflater, parent, false)
+            return ViewHolder(binding)
+        }
+
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            val item = items[position]
+            holder.binding.itemTitle.text = item
+            holder.binding.itemDescription.text = context.getString(R.string.item_description_placeholder)
+            holder.binding.itemChevron.setOnClickListener {
+                onItemClick(item)
+            }
+        }
+
+        override fun getItemCount() = items.size
     }
 }

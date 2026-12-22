@@ -103,6 +103,8 @@
     <string name="form_name_hint">İsim soyisim</string>
     <string name="form_email_hint">E-posta adresi</string>
     <string name="form_agree_terms">Şartları kabul ediyorum</string>
+    <string name="form_name_required">İsim soyisim gereklidir</string>
+    <string name="form_email_invalid">Geçerli bir e-posta giriniz</string>
     <string name="form_submit">Gönder</string>
     <string name="form_cancel">İptal</string>
 
@@ -113,6 +115,9 @@
     <string name="search_hint">Arama yapın...</string>
     <string name="search_no_results">Sonuç bulunamadı</string>
     <string name="search_searching">Aranıyor...</string>
+
+    <string name="switch_title_placeholder">Ayar başlığı</string>
+    <string name="switch_subtitle_placeholder">Ayar açıklaması</string>
 
     <!-- ============================================================
          SPLASH EKRANI
@@ -135,5 +140,38 @@
     <string name="already_have_account">Zaten hesabınız var mı?</string>
     <string name="welcome_back">Hoş geldiniz</string>
     <string name="create_account">Yeni hesap oluşturun</string>
+    <string name="auth_error_email_invalid">Geçerli bir e-posta adresi girin</string>
+    <string name="auth_error_email_empty">E-posta adresi boş bırakılamaz</string>
+    <string name="auth_error_password_empty">Şifre boş bırakılamaz</string>
+    <string name="auth_error_password_short">Şifre en az 6 karakter olmalıdır</string>
+
+    <!-- ============================================================
+         ANA SAYFA (fragment_home.xml)
+         ============================================================ -->
+    <string name="home_title">Ana Sayfa</string>
+    <string name="home_welcome_title">Hoş geldiniz!</string>
+    <string name="home_welcome_subtitle">Uygulamanıza başlangıç yapmak için bir şeyler seçin.</string>
+    <string name="home_quick_access_title">Hızlı Erişim</string>
+    <string name="home_explore_button">Keşfet</string>
+
+    <!-- ============================================================
+         FAVORİLER (fragment_favorites.xml)
+         ============================================================ -->
+    <string name="favorites_title">Favoriler</string>
+    <string name="favorites_empty_button">Arama Yap</string>
+
+    <!-- ============================================================
+         HESAP (fragment_profile.xml)
+         ============================================================ -->
+    <string name="profile_title">Hesap</string>
+    <string name="profile_logged_in">Giriş yapıldı</string>
+    <string name="profile_logged_out">Çıkış yapıldı</string>
+    <string name="profile_settings_button">Ayarlar</string>
+    <string name="profile_logout_button">Çıkış Yap</string>
+
+    <!-- ============================================================
+         ARAMA (fragment_search_results.xml)
+         ============================================================ -->
+    <string name="search_button">Ara</string>
 
 </resources>

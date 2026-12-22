@@ -1,22 +1,23 @@
 package com.example.temelarayuz
 
-import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.SwitchPreferenceCompat
 import com.example.temelarayuz.databinding.ActivitySettingsBinding
-import com.example.temelarayuz.theme.ThemeManager
+import com.example.temelarayuz.ThemeManager
 
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // Karanlık mod tercihini uygula
+        // Karanlık mod tercihini uygula (super.onCreate'dan ÖNCE)
         ThemeManager.applySavedTheme(this)
+
+        super.onCreate(savedInstanceState)
 
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -31,40 +32,34 @@ class SettingsActivity : AppCompatActivity() {
      * Ayarlar ekranı için Preference fragment'i.
      * activity_settings.xml'de tanımlanmış SwitchPreferenceCompat ve ListPreference'leri yönetir.
      */
-    class SettingsFragment : PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener {
-
-        private lateinit var prefs: SharedPreferences
+    class SettingsFragment : PreferenceFragmentCompat() {
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.preferences, rootKey)
 
-            prefs = preferenceManager.sharedPreferences
-            prefs.registerOnSharedPreferenceChangeListener(this)
-
-            // Mevcut tercihleri uygula (ekran açıldığında)
-            val darkMode = prefs.getBoolean("pref_dark_mode", false)
-            val themeMode = prefs.getString("pref_theme_mode", "system") ?: "system"
-
-            ThemeManager.setDarkMode(requireContext(), darkMode)
-            ThemeManager.setThemeMode(requireContext(), themeMode)
-        }
-
-        override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String) {
-            when (key) {
-                "pref_dark_mode" -> {
-                    val isEnabled = sharedPreferences.getBoolean(key, false)
-                    ThemeManager.setDarkMode(requireContext(), isEnabled)
-                }
-                "pref_theme_mode" -> {
-                    val mode = sharedPreferences.getString(key, "system") ?: "system"
-                    ThemeManager.setThemeMode(requireContext(), mode)
-                }
+            // Karanlık modSwitchPreference
+            val darkModePref = findPreference<SwitchPreferenceCompat>("pref_dark_mode")
+            darkModePref?.setOnPreferenceChangeListener { _, newValue ->
+                val isEnabled = newValue as Boolean
+                ThemeManager.setDarkMode(requireContext(), isEnabled)
+                true
             }
-        }
 
-        override fun onDestroy() {
-            super.onDestroy()
-            prefs.unregisterOnSharedPreferenceChangeListener(this)
+            // Tema modu ListPreference
+            val themeModePref = findPreference<ListPreference>("pref_theme_mode")
+            themeModePref?.setOnPreferenceChangeListener { _, newValue ->
+                val mode = newValue as String
+                ThemeManager.setThemeMode(requireContext(), mode)
+                true
+            }
+
+            // Çıkış yap Preference
+            val logoutPref = findPreference<Preference>("pref_logout")
+            logoutPref?.setOnPreferenceClickListener {
+                ThemeManager.setThemeMode(requireContext(), ThemeManager.THEME_MODE_SYSTEM)
+                requireActivity().finish()
+                true
+            }
         }
     }
 }

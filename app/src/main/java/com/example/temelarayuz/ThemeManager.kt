@@ -33,7 +33,7 @@ object ThemeManager {
             THEME_MODE_DARK -> AppCompatDelegate.setDefaultNightMode(
                 AppCompatDelegate.MODE_NIGHT_YES
             )
-            THEME_MODE_SYSTEM, else -> AppCompatDelegate.setDefaultNightMode(
+            else -> AppCompatDelegate.setDefaultNightMode(
                 AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
             )
         }
@@ -54,7 +54,7 @@ object ThemeManager {
             THEME_MODE_DARK -> AppCompatDelegate.setDefaultNightMode(
                 AppCompatDelegate.MODE_NIGHT_YES
             )
-            THEME_MODE_SYSTEM, else -> AppCompatDelegate.setDefaultNightMode(
+            else -> AppCompatDelegate.setDefaultNightMode(
                 AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
             )
         }

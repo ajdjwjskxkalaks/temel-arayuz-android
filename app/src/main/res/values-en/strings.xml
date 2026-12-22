@@ -84,7 +84,7 @@
     <string name="email_hint">Email address</string>
     <string name="password_hint">Password</string>
     <string name="forgot_password">Forgot password?</string>
-    <string name="dont_have_account">Don't have an account?</string>
+    <string name="dont_have_account">Don&amp;#39;t have an account?</string>
     <string name="already_have_account">Already have an account?</string>
     <string name="welcome_back">Welcome back</string>
     <string name="create_account">Create new account</string>
@@ -92,6 +92,7 @@
     <!-- KIMLIK DOĞRULAMA HATA MESAJLARI (AuthActivity.kt) -->
     <string name="auth_error_email_empty">Enter your email address</string>
     <string name="auth_error_email_invalid">Enter a valid email address</string>
+    <string name="auth_error_email_empty">Email address cannot be empty</string>
     <string name="auth_error_password_empty">Enter your password</string>
     <string name="auth_error_password_short">Password must be at least 6 characters</string>
 

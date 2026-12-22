@@ -2,7 +2,7 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/searchResultsFragment">
+    app:startDestination="@id/homeFragment">
 
     <!-- ============================================================
          AI KULLANIM NOTLARI - NAVIGATION GRAPH:
@@ -19,7 +19,13 @@
            Fragment sınıfıyla eşleşmeli; aksi takdirde
            ClassNotFoundException alınabilir. -->
 
-    <!-- Arama sonuçları fragment'i (başlangıç ekranı) -->
+    <!-- Ana Sayfa fragment'i (başlangıç ekranı) -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name=".HomeFragment"
+        android:label="@string/home_title"/>
+
+    <!-- Arama sonuçları fragment'i -->
     <fragment
         android:id="@+id/searchResultsFragment"
         android:name=".SearchResultsFragment"
@@ -41,6 +47,18 @@
         android:id="@+id/formFragment"
         android:name=".FormFragment"
         android:label="@string/form_title"/>
+
+    <!-- Favoriler fragment'i -->
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name=".FavoritesFragment"
+        android:label="@string/favorites_title"/>
+
+    <!-- Hesap fragment'i -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name=".ProfileFragment"
+        android:label="@string/profile_title"/>
 
     <!-- UYARI: Özellik A (AuthActivity) gerekmiyorsa bu fragment/activity
            tanımlamaları sadece nav_graph'da değil, aynı zamanda

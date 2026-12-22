@@ -34,8 +34,8 @@
         <item name="android:textColorSecondary">@color/color_text_secondary</item>
 
         <!-- İkincil bileşen stilleri (aşağıdaki stiller buradan devralınır) -->
-        <item name="buttonStyle">@style/Widget.App.Button.Primary</item>
-        <item name="textViewStyle">@style/Widget.App.TextView.Body</item>
+        <item name="android:buttonStyle">@style/Widget.App.Button.Primary</item>
+        <item name="android:textViewStyle">@style/Widget.App.TextView.Body</item>
     </style>
 
     <!-- Splash / başlangıç ekranı teması -->
@@ -72,7 +72,7 @@
     </style>
 
     <!-- Metin butonu stili (düz metin, sadece tıklanabilir) -->
-    <style name="Widget.App.Button.Text" parent="Widget.MaterialComponents.TextButton">
+    <style name="Widget.App.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:textColor">@color/color_primary</item>
         <item name="android:textSize">@dimen/text_size_body</item>
     </style>

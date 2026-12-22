@@ -40,6 +40,18 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- Arama butonu -->
+    <Button
+        android:id="@+id/search_button"
+        style="@style/Widget.App.Button.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/search_button"
+        android:layout_marginTop="@dimen/spacing_medium"
+        app:layout_constraintTop_toBottomOf="@id/search_input_layout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <!-- Sonuç sayısı / durum metni -->
     <TextView
         android:id="@+id/search_count"
@@ -49,7 +61,7 @@
         android:text="@string/search_searching"
         android:layout_marginStart="@dimen/spacing_screen_padding"
         android:layout_marginTop="@dimen/spacing_small"
-        app:layout_constraintTop_toBottomOf="@id/search_input_layout"
+        app:layout_constraintTop_toBottomOf="@id/search_button"
         app:layout_constraintStart_toStartOf="parent"/>
 
     <!-- Sonuç listesi -->

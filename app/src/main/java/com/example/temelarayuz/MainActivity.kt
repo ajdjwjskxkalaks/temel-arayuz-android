@@ -1,5 +1,6 @@
 package com.example.temelarayuz
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -19,10 +20,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navController: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
         // Karanlık mod tercihini uygula (sistem / aydınlık / karanlık)
+        // super.onCreate'dan ÖNCE çağrılmalı ki tema doğru uygulanabilsin
         ThemeManager.applySavedTheme(this)
+
+        super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -35,9 +37,12 @@ class MainActivity : AppCompatActivity() {
         // Üst çubuk (MaterialToolbar) ile NavController'ı bağla
         val appBarConfiguration = AppBarConfiguration(
             setOf(
+                R.id.homeFragment,
+                R.id.searchResultsFragment,
                 R.id.detailFragment,
                 R.id.formFragment,
-                R.id.searchResultsFragment
+                R.id.favoritesFragment,
+                R.id.profileFragment
             )
         )
         binding.topAppBar.setupWithNavController(navController, appBarConfiguration)
@@ -45,7 +50,7 @@ class MainActivity : AppCompatActivity() {
         // Alt navigasyon ile NavController'ı bağla
         binding.bottomNavigation.setupWithNavController(navController)
 
-        // FAB (isteğe bağlı) - gerektiğinde MainViewModel ile bağlanabilir
+        // FAB (isteğe bağlı) - form ekranına geçiş
         binding.fabAdd.setOnClickListener {
             // NavController ile form ekranına geçiş
             navController.navigate(R.id.formFragment)
@@ -53,8 +58,21 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
+     * Üst çubuk menü eylemlerini yönetir (Ayarlar, vb.)
+     */
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_settings -> {
+                // Ayarlar activity'sini aç
+                startActivity(Intent(this, SettingsActivity::class.java))
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    /**
      * Belirli bir fragment'e programatik geçiş yapar.
-     * Özellik A (AuthActivity) gerekiyorsa buradan startActivity ile çağrılabilir.
      */
     fun navigateTo(destinationId: Int) {
         navController.navigate(destinationId)

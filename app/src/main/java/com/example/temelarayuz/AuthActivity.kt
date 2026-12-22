@@ -19,14 +19,17 @@ class AuthActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAuthBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Karanlık mod tercihini uygula (super.onCreate'dan ÖNCE)
+        ThemeManager.applySavedTheme(this)
+
         super.onCreate(savedInstanceState)
         binding = ActivityAuthBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         // Giriş Yap butonu
         binding.loginButton.setOnClickListener {
-            val email = binding.emailEditText.text?.toString().trimOrEmpty()
-            val password = binding.passwordEditText.text?.toString().trimOrEmpty()
+            val email = binding.emailEditText.text?.toString().orEmpty().trim()
+            val password = binding.passwordEditText.text?.toString().orEmpty().trim()
 
             if (!validateInputs(email, password)) {
                 return@setOnClickListener
@@ -49,7 +52,7 @@ class AuthActivity : AppCompatActivity() {
 
     private fun validateInputs(email: String, password: String): Boolean {
         if (email.isEmpty()) {
-            binding.emailLayout.error = getString(R.string.error_title)
+            binding.emailLayout.error = getString(R.string.auth_error_email_empty)
             return false
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
@@ -74,5 +77,7 @@ class AuthActivity : AppCompatActivity() {
     private fun welcomeUser(email: String?) {
         val welcomeMessage = getString(R.string.welcome_back)
         // Gerçek uygulama için: startActivity(Intent(this, MainActivity::class.java)); finish()
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
     }
 }

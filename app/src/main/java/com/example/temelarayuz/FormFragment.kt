@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.temelarayuz.databinding.FragmentFormBinding
+import com.example.temelarayuz.R
 
 /**
  * Veri girişi form ekranı fragment'i.
@@ -43,7 +44,7 @@ class FormFragment : Fragment() {
 
         val name = binding.nameEditText.text.toString().trim()
         if (name.isEmpty()) {
-            binding.nameLayout.error = "İsim soyisim gereklidir"
+            binding.nameLayout.error = getString(R.string.form_name_required)
             isValid = false
         } else {
             binding.nameLayout.error = null
@@ -51,7 +52,7 @@ class FormFragment : Fragment() {
 
         val email = binding.emailEditText.text.toString().trim()
         if (email.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            binding.emailLayout.error = "Geçerli bir e-posta giriniz"
+            binding.emailLayout.error = getString(R.string.form_email_invalid)
             isValid = false
         } else {
             binding.emailLayout.error = null

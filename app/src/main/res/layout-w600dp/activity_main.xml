@@ -37,7 +37,7 @@
         app:menu="@menu/main_top_actions"/>
 
     <!-- İçerik alanı: Fragment'lar buraya NavHostFragment ile yüklenir -->
-    <androidx.navigation.fragment.NavHostFragment
+    <androidx.fragment.app.FragmentContainerView
         android:id="@+id/app_content_frame"
         android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
