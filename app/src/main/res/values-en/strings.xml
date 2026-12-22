@@ -90,7 +90,6 @@
     <string name="create_account">Create new account</string>
 
     <!-- KIMLIK DOĞRULAMA HATA MESAJLARI (AuthActivity.kt) -->
-    <string name="auth_error_email_empty">Enter your email address</string>
     <string name="auth_error_email_invalid">Enter a valid email address</string>
     <string name="auth_error_email_empty">Email address cannot be empty</string>
     <string name="auth_error_password_empty">Enter your password</string>
