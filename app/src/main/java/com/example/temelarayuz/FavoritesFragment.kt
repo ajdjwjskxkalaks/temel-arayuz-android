@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.temelarayuz.databinding.FragmentFavoritesBinding
 import com.example.temelarayuz.databinding.ItemCardBinding
@@ -34,7 +35,9 @@ class FavoritesFragment : Fragment() {
         // RecyclerView yapılandırması
         binding.favoritesList.layoutManager = LinearLayoutManager(requireContext())
         binding.favoritesList.adapter = FavoritesAdapter(requireContext(), favorites) { item ->
-            findNavController().navigate(R.id.detailFragment, bundleOf("itemId" to item))
+            val args = Bundle()
+            args.putString("itemId", item)
+            findNavController().navigate(R.id.detailFragment, args)
         }
 
         // Boş / dolu durum güncellemesi
@@ -48,8 +51,8 @@ class FavoritesFragment : Fragment() {
 
     private fun updateEmptyState() {
         val isEmpty = favorites.isEmpty()
-        binding.favoritesEmptyState.visibility = if (isEmpty) android.view.View.VISIBLE else android.view.View.GONE
-        binding.favoritesList.visibility = if (isEmpty) android.view.View.GONE else android.view.View.VISIBLE
+        binding.favoritesEmptyState.visibility = if (isEmpty) View.VISIBLE else View.GONE
+        binding.favoritesList.visibility = if (isEmpty) View.GONE else View.VISIBLE
     }
 
     override fun onDestroyView() {

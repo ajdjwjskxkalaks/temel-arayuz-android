@@ -35,11 +35,13 @@ class SearchResultsFragment : Fragment() {
         // RecyclerView yapılandırması
         binding.searchResultsList.layoutManager = LinearLayoutManager(requireContext())
         binding.searchResultsList.adapter = SearchAdapter(requireContext(), emptyList()) { item ->
-            findNavController().navigate(R.id.detailFragment, bundleOf("itemId" to item))
+            val args = Bundle()
+            args.putString("itemId", item)
+            findNavController().navigate(R.id.detailFragment, args)
         }
 
         // Arama butonu tıklaması
-        binding.search_button.setOnClickListener {
+        binding.searchButton.setOnClickListener {
             val query = binding.searchEditText.text.toString().trim()
             performSearch(query)
         }
@@ -59,16 +61,18 @@ class SearchResultsFragment : Fragment() {
         if (query.isEmpty()) {
             binding.searchCount.text = getString(R.string.search_hint)
             binding.searchResultsList.adapter = SearchAdapter(requireContext(), emptyList()) { item ->
-                findNavController().navigate(R.id.detailFragment, bundleOf("itemId" to item))
+                val args = Bundle()
+                args.putString("itemId", item)
+                findNavController().navigate(R.id.detailFragment, args)
             }
-            binding.searchEmptyState.visibility = android.view.View.GONE
-            binding.searchErrorState.visibility = android.view.View.GONE
+            binding.searchEmptyState.visibility = View.GONE
+            binding.searchErrorState.visibility = View.GONE
             return
         }
 
         binding.searchCount.text = getString(R.string.search_searching)
-        binding.searchEmptyState.visibility = android.view.View.GONE
-        binding.searchErrorState.visibility = android.view.View.GONE
+        binding.searchEmptyState.visibility = View.GONE
+        binding.searchErrorState.visibility = View.GONE
 
         // Simüle edilmiş arama sonuçları (gerçek uygulama Repository/ViewModel'den gelecek)
         val results = listOf(
@@ -83,11 +87,13 @@ class SearchResultsFragment : Fragment() {
         }
 
         binding.searchResultsList.adapter = SearchAdapter(requireContext(), results) { item ->
-            findNavController().navigate(R.id.detailFragment, bundleOf("itemId" to item))
+            val args = Bundle()
+            args.putString("itemId", item)
+            findNavController().navigate(R.id.detailFragment, args)
         }
 
         if (results.isEmpty()) {
-            binding.searchEmptyState.visibility = android.view.View.VISIBLE
+            binding.searchEmptyState.visibility = View.VISIBLE
         }
     }
 
