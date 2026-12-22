@@ -11,8 +11,8 @@ import androidx.fragment.app.Fragment
 import com.example.temelarayuz.databinding.FragmentProfileBinding
 
 /**
- * Hesap fragment'i.
- * Kullanıcı profil ayarları, çıkış yap ve hesap yönetimi ekranı.
+ * Vaka Dosyaları fragment'i.
+ * Vaka/dosya yönetimi ekranı.
  */
 class ProfileFragment : Fragment() {
 
@@ -36,17 +36,13 @@ class ProfileFragment : Fragment() {
         }
 
         binding.profileLogoutButton.setOnClickListener {
-            // Gerçek çıkış işlemi: SharedPreferences'ı temizle ve UI'ı güncelle
             doLogout(requireContext())
         }
     }
 
     private fun doLogout(context: Context) {
-        // Uygulama tercihlerini temizle (tema, dil, vb.)
         val prefs: SharedPreferences = context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
         prefs.edit().clear().apply()
-
-        // UI'ı çıkış yapıldı durumuna getir
         binding.profileStatus.text = getString(R.string.profile_logged_out)
     }
 

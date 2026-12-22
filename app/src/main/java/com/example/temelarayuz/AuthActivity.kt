@@ -28,8 +28,8 @@ class AuthActivity : AppCompatActivity() {
 
         // Giriş Yap butonu
         binding.loginButton.setOnClickListener {
-            val email = binding.emailEditText.text?.toString().orEmpty().trim()
-            val password = binding.passwordEditText.text?.toString().orEmpty().trim()
+            val email = binding.loginEmailEdit.text?.toString().orEmpty().trim()
+            val password = binding.loginPasswordEdit.text?.toString().orEmpty().trim()
 
             if (!validateInputs(email, password)) {
                 return@setOnClickListener
@@ -45,31 +45,31 @@ class AuthActivity : AppCompatActivity() {
         }
 
         // Şifremi Unuttum
-        binding.forgotPassword.setOnClickListener {
+        binding.loginForgot.setOnClickListener {
             // Şifre sıfırlama ekranına geçiş
         }
     }
 
     private fun validateInputs(email: String, password: String): Boolean {
         if (email.isEmpty()) {
-            binding.emailLayout.error = getString(R.string.auth_error_email_empty)
+            binding.loginEmailLayout.error = getString(R.string.auth_error_email_empty)
             return false
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            binding.emailLayout.error = getString(R.string.auth_error_email_invalid)
+            binding.loginEmailLayout.error = getString(R.string.auth_error_email_invalid)
             return false
         }
-        binding.emailLayout.error = null
+        binding.loginEmailLayout.error = null
 
         if (password.isEmpty()) {
-            binding.passwordLayout.error = getString(R.string.auth_error_password_empty)
+            binding.loginPasswordLayout.error = getString(R.string.auth_error_password_empty)
             return false
         }
         if (password.length < 6) {
-            binding.passwordLayout.error = getString(R.string.auth_error_password_short)
+            binding.loginPasswordLayout.error = getString(R.string.auth_error_password_short)
             return false
         }
-        binding.passwordLayout.error = null
+        binding.loginPasswordLayout.error = null
 
         return true
     }

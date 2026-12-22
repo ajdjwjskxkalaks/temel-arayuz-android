@@ -1,76 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- ============================================================
-         AI KULLANIM NOTLARI - ÇOK DILLI DESTEK (i18n / l10n):
-         - Bu dosya varsayılan dil (Türkçe) string kaynaklarını içerir.
-         - Layout ve menü dosyalarında asla doğrudan metin yazılmamalıdır;
-           her zaman @string/anahtar referansı kullanılmalıdır.
-         - Yeni bir dil ekleneğinde values-<dil_kodu>/ klasörü açılıp aynı
-           anahtarlarla ayrı bir strings.xml oluşturulmalıdır.
-           Örn: values-en/ (İngilizce), values-de/ (Almanca), values-ar/ (Arapça).
-         - Android, cihazın dil ayarına göre uygun values-<dil>/ klasöründeki
-           dosyayı otomatik seçer.
-         ============================================================ -->
-
-    <!-- UYARI: Doğrudan layout içinde android:text="Merhaba" yazımı
-         çok dilli desteği engeller. Her metin buraya anahtar-değer
-         olarak eklenip layout'tan @string/… ile çağrılmalıdır. -->
-
-    <!-- UYARI: String anahtarları tüm dil dosyalarında AYNI olmalıdır.
-           Sadece değerler (sağ taraf) değişir. Anahtar silinirse veya
-           adlandırılması değişirse o dili kullanan cihazlarda
-           Resources.NotFoundException ile çökme yaşanabilir. -->
-
-    <!-- ============================================================
-         ANA EKRAN (activity_main.xml)
-         ============================================================ -->
-    <string name="app_title">Uygulama Başlığı</string>
-    <string name="app_subtitle">Alt başlık veya durum metni</string>
+    <!-- ANA EKRAN (activity_main.xml) -->
+    <string name="app_title">ŞEFFAF AĞ V3</string>
+    <string name="app_subtitle">Araştırmacı Gazetecilik &amp; Yolsuzluk Takip Platformu</string>
     <string name="fab_add_content_description">Yeni ekle</string>
 
-    <!-- ============================================================
-         ALT NAVİGASYON (bottom_nav_menu.xml)
-         ============================================================ -->
-    <string name="nav_home">Ana Sayfa</string>
-    <string name="nav_search">Ara</string>
-    <string name="nav_favorites">Favoriler</string>
-    <string name="nav_profile">Profil</string>
+    <!-- ALT NAVİGASYON (bottom_nav_menu.xml) -->
+    <string name="nav_home">Panel</string>
+    <string name="nav_search">Radar</string>
+    <string name="nav_favorites">İlişki Ağı</string>
+    <string name="nav_profile">Vakalar</string>
+    <string name="nav_person">Kişi Kartı</string>
+    <string name="nav_vault">Kaynak Kasası</string>
+    <string name="nav_ai">AI Ayarları</string>
 
-    <!-- ============================================================
-         ÜST ÇUBUK EYLEMLERİ (main_top_actions.xml)
-         ============================================================ -->
+    <!-- ÜST ÇUBUK EYLEMLERİ (main_top_actions.xml) -->
     <string name="action_search">Ara</string>
     <string name="action_notifications">Bildirimler</string>
     <string name="action_settings">Ayarlar</string>
 
-    <!-- ============================================================
-         ÖGE KARTI (item_card.xml)
-         ============================================================ -->
+    <!-- ÖGE KARTI (item_card.xml) -->
     <string name="item_title_placeholder">Başlık buraya gelecek</string>
     <string name="item_description_placeholder">Açıklama metni buraya gelecek</string>
     <string name="item_icon_content_description">Öge simgesi</string>
     <string name="item_chevron_content_description">İleri yön işareti</string>
 
-    <!-- ============================================================
-         BOŞ DURUM (view_empty_state.xml)
-         ============================================================ -->
+    <!-- BOŞ DURUM (view_empty_state.xml) -->
     <string name="empty_title">Henüz içerik yok</string>
     <string name="empty_description">İçerik eklemeye başlayabilirsiniz.</string>
     <string name="empty_action_button">İlk Ögeyi Ekle</string>
     <string name="empty_icon_content_description">Boş durum simgesi</string>
 
-    <!-- ============================================================
-         HATA DURUMU (view_error_state.xml)
-         ============================================================ -->
+    <!-- HATA DURUMU (view_error_state.xml) -->
     <string name="error_title">Bir hata oluştu</string>
     <string name="error_description">İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="error_retry_button">Yeniden Dene</string>
     <string name="error_icon_content_description">Hata simgesi</string>
 
-    <!-- ============================================================
-         AYARLAR / KARANLIK MOD (activity_settings.xml)
-         ============================================================ -->
+    <!-- AYARLAR / KARANLIK MOD (activity_settings.xml) -->
     <string name="settings_title">Ayarlar</string>
     <string name="dark_mode">Karanlık Mod</string>
     <string name="dark_mode_summary">Arayüz Şemasını değiştirir</string>
@@ -86,9 +54,7 @@
     <string name="pref_logout_title">Çıkış Yap</string>
     <string name="auth_logo_content_description">Uygulama logosu</string>
 
-    <!-- ============================================================
-         DETAY EKRANI (fragment_detail.xml)
-         ============================================================ -->
+    <!-- DETAY EKRANI (fragment_detail.xml) -->
     <string name="detail_title">Detay</string>
     <string name="detail_description_placeholder">Detay açıklaması buraya gelecek</string>
     <string name="detail_action_save">Kaydet</string>
@@ -96,9 +62,7 @@
     <string name="detail_metadata_date">Tarih</string>
     <string name="detail_metadata_author">Yazar</string>
 
-    <!-- ============================================================
-         FORM EKRANI (fragment_form.xml)
-         ============================================================ -->
+    <!-- FORM EKRANI (fragment_form.xml) -->
     <string name="form_title">Bilgi Girin</string>
     <string name="form_name_hint">İsim soyisim</string>
     <string name="form_email_hint">E-posta adresi</string>
@@ -108,27 +72,20 @@
     <string name="form_submit">Gönder</string>
     <string name="form_cancel">İptal</string>
 
-    <!-- ============================================================
-         ARAMA SONUÇLARI EKRANI (fragment_search_results.xml)
-         ============================================================ -->
+    <!-- ARAMA SONUÇLARI EKRANI (fragment_search_results.xml) -->
     <string name="search_title">Arama Sonuçları</string>
     <string name="search_hint">Arama yapın...</string>
     <string name="search_no_results">Sonuç bulunamadı</string>
     <string name="search_searching">Aranıyor...</string>
+    <string name="search_button">Ara</string>
 
     <string name="switch_title_placeholder">Ayar başlığı</string>
     <string name="switch_subtitle_placeholder">Ayar açıklaması</string>
 
-    <!-- ============================================================
-         SPLASH EKRANI
-         ============================================================ -->
+    <!-- SPLASH EKRANI -->
     <string name="splash_app_name">Uygulama Adı</string>
 
-    <!-- ============================================================
-         ÖZELLİK A: KİMLİK DOĞRULAMA (GİRİŞ / KAYIT OL)
-         Bu bölüm isteğe bağlıdır. Uygulamanız giriş/kayıt gerektirmiyorsa
-         ilgili dosyaları ve manifest kaydını güvenle kaldırabilirsiniz.
-         ============================================================ -->
+    <!-- ÖZELLİK A: KİMLİK DOĞRULAMA (GİRİŞ / KAYIT OL) -->
     <string name="auth_title">Giriş yap</string>
     <string name="auth_subtitle">Hesabınıza giriş yaparak devam edin</string>
     <string name="login_button">Giriş Yap</string>
@@ -145,33 +102,37 @@
     <string name="auth_error_password_empty">Şifre boş bırakılamaz</string>
     <string name="auth_error_password_short">Şifre en az 6 karakter olmalıdır</string>
 
-    <!-- ============================================================
-         ANA SAYFA (fragment_home.xml)
-         ============================================================ -->
-    <string name="home_title">Ana Sayfa</string>
+    <!-- ANA SAYFA (fragment_home.xml) -->
+    <string name="home_title">Panel</string>
     <string name="home_welcome_title">Hoş geldiniz!</string>
-    <string name="home_welcome_subtitle">Uygulamanıza başlangıç yapmak için bir şeyler seçin.</string>
+    <string name="home_welcome_subtitle">Araştırmacı gazetecilik platformuna giriş yapıldı.</string>
     <string name="home_quick_access_title">Hızlı Erişim</string>
     <string name="home_explore_button">Keşfet</string>
 
-    <!-- ============================================================
-         FAVORİLER (fragment_favorites.xml)
-         ============================================================ -->
-    <string name="favorites_title">Favoriler</string>
-    <string name="favorites_empty_button">Arama Yap</string>
+    <!-- İLİŞKİ AĞI (fragment_favorites.xml) -->
+    <string name="favorites_title">İlişki Ağı</string>
+    <string name="favorites_empty_button">Düğüm Ekle</string>
 
-    <!-- ============================================================
-         HESAP (fragment_profile.xml)
-         ============================================================ -->
-    <string name="profile_title">Hesap</string>
+    <!-- KİŞI KARTI (fragment_profile.xml) -->
+    <string name="profile_title">Kişi Kartı</string>
     <string name="profile_logged_in">Giriş yapıldı</string>
     <string name="profile_logged_out">Çıkış yapıldı</string>
     <string name="profile_settings_button">Ayarlar</string>
     <string name="profile_logout_button">Çıkış Yap</string>
 
-    <!-- ============================================================
-         ARAMA (fragment_search_results.xml)
-         ============================================================ -->
-    <string name="search_button">Ara</string>
+    <!-- VAULT KASA (fragment_vault.xml) -->
+    <string name="vault_title">Kaynak Kasası</string>
+    <string name="vault_empty_title">Kasa Boş</string>
+    <string name="vault_empty_description">Henüz kayıtlı kaynak yok</string>
+    <string name="vault_add_button">Kaynak Ekle</string>
+
+    <!-- AI AYARLARI (fragment_ai_settings.xml) -->
+    <string name="ai_settings_title">AI Ayarları</string>
+    <string name="ai_provider">AI Sağlayıcı</string>
+    <string name="ai_provider_summary">Yapay zeka modeli seçin</string>
+    <string name="ai_api_key">API Anahtarı</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_temperature">Sıcaklık</string>
+    <string name="ai_enabled">AI Etkinleştir</string>
 
 </resources>

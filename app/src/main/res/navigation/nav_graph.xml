@@ -19,17 +19,47 @@
            Fragment sınıfıyla eşleşmeli; aksi takdirde
            ClassNotFoundException alınabilir. -->
 
-    <!-- Ana Sayfa fragment'i (başlangıç ekranı) -->
+    <!-- Ana Sayfa / Panel fragment'i (başlangıç ekranı) -->
     <fragment
         android:id="@+id/homeFragment"
         android:name=".HomeFragment"
         android:label="@string/home_title"/>
 
-    <!-- Arama sonuçları fragment'i -->
+    <!-- Radar fragment'i -->
     <fragment
         android:id="@+id/searchResultsFragment"
         android:name=".SearchResultsFragment"
         android:label="@string/search_title"/>
+
+    <!-- İlişki Ağı fragment'i -->
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name=".FavoritesFragment"
+        android:label="@string/favorites_title"/>
+
+    <!-- Vaka Dosyaları fragment'i -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name=".ProfileFragment"
+        android:label="@string/profile_title"/>
+
+    <!-- Kişi Kartı fragment'i -->
+    <fragment
+        android:id="@+id/personFragment"
+        android:name=".PersonFragment"
+        android:label="@string/person_title"/>
+
+    <!-- Kaynak Kasası fragment'i -->
+    <fragment
+        android:id="@+id/vaultFragment"
+        android:name=".VaultFragment"
+        android:label="@string/vault_title"/>
+
+    <!-- AI Ayarları fragment'i -->
+    <fragment
+        android:id="@+id/aiSettingsFragment"
+        android:name=".AISettingsFragment"
+        android:label="@string/ai_settings_title"/>
 
     <!-- Detay fragment'i -->
     <fragment
@@ -47,18 +77,6 @@
         android:id="@+id/formFragment"
         android:name=".FormFragment"
         android:label="@string/form_title"/>
-
-    <!-- Favoriler fragment'i -->
-    <fragment
-        android:id="@+id/favoritesFragment"
-        android:name=".FavoritesFragment"
-        android:label="@string/favorites_title"/>
-
-    <!-- Hesap fragment'i -->
-    <fragment
-        android:id="@+id/profileFragment"
-        android:name=".ProfileFragment"
-        android:label="@string/profile_title"/>
 
     <!-- UYARI: Özellik A (AuthActivity) gerekmiyorsa bu fragment/activity
            tanımlamaları sadece nav_graph'da değil, aynı zamanda

@@ -42,7 +42,10 @@ class MainActivity : AppCompatActivity() {
                 R.id.detailFragment,
                 R.id.formFragment,
                 R.id.favoritesFragment,
-                R.id.profileFragment
+                R.id.profileFragment,
+                R.id.personFragment,
+                R.id.vaultFragment,
+                R.id.aiSettingsFragment
             )
         )
         binding.topAppBar.setupWithNavController(navController, appBarConfiguration)

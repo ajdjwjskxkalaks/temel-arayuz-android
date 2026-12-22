@@ -34,4 +34,9 @@
         android:icon="@drawable/ic_person"
         android:title="@string/nav_profile"/>
 
+    <item
+        android:id="@+id/aiSettingsFragment"
+        android:icon="@drawable/ic_chevron_right"
+        android:title="@string/nav_ai"/>
+
 </menu>

@@ -8,16 +8,18 @@
     android:background="@color/color_background"
     tools:context=".SearchResultsFragment">
 
-    <!-- ============================================================
-         AI KULLANIM NOTLARI - ARAMA SONUÇLARI EKRANI (fragment_search_results.xml):
-         - Arama çubuğu en üstte, sonuç listesi RecyclerView'de aşağıda olur.
-         - Sonuç yoksa view_empty_state.xml, hata varsa view_error_state.xml
-           gösterilir; bu görünümler kodla değiştirilmelidir.
-         ============================================================ -->
-
-    <!-- UYARI: RecyclerView'in layout_width ve layout_height'ı
-         match_parent olmalı; wrap_content kullanmak performans
-         sorunlarına neden olur. -->
+    <!-- Başlık -->
+    <TextView
+        android:id="@+id/radar_title"
+        style="@style/Widget.App.TextView.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Radar"
+        android:textColor="@color/color_text_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/spacing_screen_padding"
+        android:layout_marginStart="@dimen/spacing_screen_padding"/>
 
     <!-- Arama çubuğu -->
     <com.google.android.material.textfield.TextInputLayout
@@ -26,8 +28,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/search_hint"
-        android:layout_margin="@dimen/spacing_screen_padding"
-        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="@dimen/spacing_large"
+        android:layout_marginStart="@dimen/spacing_screen_padding"
+        android:layout_marginEnd="@dimen/spacing_screen_padding"
+        app:layout_constraintTop_toBottomOf="@id/radar_title"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -40,27 +44,30 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Arama butonu -->
+    <!-- Tara butonu -->
     <Button
         android:id="@+id/search_button"
         style="@style/Widget.App.Button.Primary"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/search_button"
         android:layout_marginTop="@dimen/spacing_medium"
+        android:layout_marginStart="@dimen/spacing_screen_padding"
+        android:layout_marginEnd="@dimen/spacing_screen_padding"
         app:layout_constraintTop_toBottomOf="@id/search_input_layout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Sonuç sayısı / durum metni -->
+    <!-- Sonuç durumu -->
     <TextView
         android:id="@+id/search_count"
         style="@style/Widget.App.TextView.Caption"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/search_searching"
-        android:layout_marginStart="@dimen/spacing_screen_padding"
+        android:textColor="@color/color_text_secondary"
         android:layout_marginTop="@dimen/spacing_small"
+        android:layout_marginStart="@dimen/spacing_screen_padding"
         app:layout_constraintTop_toBottomOf="@id/search_button"
         app:layout_constraintStart_toStartOf="parent"/>
 
@@ -78,7 +85,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/item_card"/>
 
-    <!-- Boş durum (kodla göster/gizle) -->
+    <!-- Boş durum -->
     <include
         android:id="@+id/search_empty_state"
         layout="@layout/view_empty_state"
@@ -86,7 +93,7 @@
         android:layout_height="match_parent"
         android:visibility="gone"/>
 
-    <!-- Hata durumu (kodla göster/gizle) -->
+    <!-- Hata durumu -->
     <include
         android:id="@+id/search_error_state"
         layout="@layout/view_error_state"

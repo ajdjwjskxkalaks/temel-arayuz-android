@@ -19,19 +19,19 @@
          kullanın. -->
 
     <!-- Marka birincil rengi (ana eylem butonları, aktif simgeler, app bar rengi) -->
-    <color name="color_primary">#6366F1</color>
-    <color name="color_primary_dark">#4F46E5</color>
-    <color name="color_primary_light">#818CF8</color>
+    <color name="color_primary">#0F172A</color>
+    <color name="color_primary_dark">#020617</color>
+    <color name="color_primary_light">#334155</color>
 
     <!-- Marka ikincil rengi (ara eylemler, vurgular) -->
-    <color name="color_secondary">#10B981</color>
-    <color name="color_secondary_dark">#059669</color>
+    <color name="color_secondary">#0284C7</color>
+    <color name="color_secondary_dark">#0369A1</color>
 
     <!-- Arka plan rengi (ekranların ana arkaplanı) -->
-    <color name="color_background">#FFFFFF</color>
+    <color name="color_background">#F1F5F9</color>
 
     <!-- Yüzey rengi (kartlar, paper, dialoglar, bottom sheet) -->
-    <color name="color_surface">#F8FAFC</color>
+    <color name="color_surface">#FFFFFF</color>
 
     <!-- Ana metin rengi (başlıklar, önemli etiketler) -->
     <color name="color_text_primary">#0F172A</color>
