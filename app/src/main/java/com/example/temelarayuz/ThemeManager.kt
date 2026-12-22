@@ -16,7 +16,7 @@ object ThemeManager {
 
     private val THEME_MODE_LIGHT = "light"
     private val THEME_MODE_DARK = "dark"
-    private val THEME_MODE_SYSTEM = "system"
+    val THEME_MODE_SYSTEM = "system"
 
     /**
      * Kayıtlı temayı uygular. Activity'nin onCreate() içinde super.onCreate() dan

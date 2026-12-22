@@ -51,8 +51,8 @@ class FavoritesFragment : Fragment() {
 
     private fun updateEmptyState() {
         val isEmpty = favorites.isEmpty()
-        binding.favoritesEmptyState.visibility = if (isEmpty) View.VISIBLE else View.GONE
-        binding.favoritesList.visibility = if (isEmpty) View.GONE else View.VISIBLE
+        binding.favoritesEmptyState.visibility = if (isEmpty) android.view.View.VISIBLE else android.view.View.GONE
+        binding.favoritesList.visibility = if (isEmpty) android.view.View.GONE else android.view.View.VISIBLE
     }
 
     override fun onDestroyView() {
