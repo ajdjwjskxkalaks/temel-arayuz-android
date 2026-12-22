@@ -120,6 +120,9 @@
     <string name="profile_settings_button">Ayarlar</string>
     <string name="profile_logout_button">Çıkış Yap</string>
 
+    <!-- KİŞİ DETAYI (fragment_person.xml) -->
+    <string name="person_title">Kişi Detayı</string>
+
     <!-- VAULT KASA (fragment_vault.xml) -->
     <string name="vault_title">Kaynak Kasası</string>
     <string name="vault_empty_title">Kasa Boş</string>
