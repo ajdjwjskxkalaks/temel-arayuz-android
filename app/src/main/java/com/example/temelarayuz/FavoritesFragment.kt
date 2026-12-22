@@ -3,7 +3,6 @@ package com.example.temelarayuz
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -24,12 +23,12 @@ class FavoritesFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View {
+    ): android.view.View {
         binding = FragmentFavoritesBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         // RecyclerView yapılandırması
@@ -51,8 +50,8 @@ class FavoritesFragment : Fragment() {
 
     private fun updateEmptyState() {
         val isEmpty = favorites.isEmpty()
-        binding.favoritesEmptyState.setVisibility(if (isEmpty) View.VISIBLE else View.GONE)
-        binding.favoritesList.setVisibility(if (isEmpty) View.GONE else View.VISIBLE)
+        binding.favoritesEmptyState.visibility = if (isEmpty) android.view.View.VISIBLE else android.view.View.GONE
+        binding.favoritesList.visibility = if (isEmpty) android.view.View.GONE else android.view.View.VISIBLE
     }
 
     override fun onDestroyView() {
