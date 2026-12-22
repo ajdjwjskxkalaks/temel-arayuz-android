@@ -3,6 +3,7 @@ package com.example.temelarayuz
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -23,12 +24,12 @@ class FavoritesFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): android.view.View {
+    ): View {
         binding = FragmentFavoritesBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         // RecyclerView yapılandırması
@@ -50,35 +51,14 @@ class FavoritesFragment : Fragment() {
 
     private fun updateEmptyState() {
         val isEmpty = favorites.isEmpty()
-        binding.favoritesEmptyState.visibility = if (isEmpty) android.view.View.VISIBLE else android.view.View.GONE
-        binding.favoritesList.visibility = if (isEmpty) android.view.View.GONE else android.view.View.VISIBLE
+        val emptyView = binding.root.findViewById<View>(R.id.favorites_empty_state)
+        val listView = binding.root.findViewById<View>(R.id.favorites_list)
+        emptyView.visibility = if (isEmpty) View.VISIBLE else View.GONE
+        listView.visibility = if (isEmpty) View.GONE else View.VISIBLE
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-    }
-
-    /**
-     * Favoriler listesini günceller ve boş/dolu durumu yeniden değerlendirir.
-     */
-    fun setFavorites(newFavorites: List<String>) {
-        favorites.clear()
-        favorites.addAll(newFavorites)
-        (binding.favoritesList.adapter as? FavoritesAdapter)?.notifyDataSetChanged()
-        updateEmptyState()
-    }
-
-    /**
-     * Bir öğeyi favorilere ekler veya çıkarır.
-     */
-    fun toggleFavorite(item: String) {
-        if (favorites.contains(item)) {
-            favorites.remove(item)
-        } else {
-            favorites.add(item)
-        }
-        (binding.favoritesList.adapter as? FavoritesAdapter)?.notifyDataSetChanged()
-        updateEmptyState()
     }
 
     /**
